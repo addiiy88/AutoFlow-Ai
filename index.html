@@ -70,6 +70,15 @@
       position: relative;
       overflow: hidden;
     }
+    main { display: flex; flex-direction: column; }
+    main > .hero { order: 0; }
+    main > #free-assistants { order: 1; }
+    main > #products49 { order: 2; }
+    main > #products99 { order: 3; }
+    main > #khaasiyat { order: 4; }
+    main > #assistant { order: 5; }
+    main > .cta { order: 6; }
+    main > #contact { order: 7; }
     .hero::before {
       content: ""; position: absolute; inset: 76px 0 0;
       background-image:
@@ -314,9 +323,9 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">Home</a></li>
+        <li><a href="#free-assistants">Free AI</a></li>
         <li><a href="#products49">₹49 Assistants</a></li>
         <li><a href="#products99">₹99 Pro</a></li>
-        <li><a href="#free-assistants">Free AI</a></li>
         <li><a href="#assistant">AI Assistant</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a class="nav-cta" href="https://wa.me/919122764743" target="_blank">Chat Now</a></li>
@@ -332,7 +341,7 @@
           <h1>Apna Personal <span class="gradient">AI Voice Assistant</span></h1>
           <p class="hero-copy">Zoya, Aven, Friday, Ultron aur Omega jaise powerful AI assistants ab aapke phone aur laptop par. Baat karein, kaam aasan karein aur smart banein.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#products49">Explore Assistants <span>↗</span></a>
+            <a class="btn btn-primary" href="#free-assistants">Explore Assistants <span>↗</span></a>
             <a class="btn btn-outline" href="#assistant">Ask AI Assistant</a>
           </div>
         </div>
