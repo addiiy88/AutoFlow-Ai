@@ -132,6 +132,19 @@
     }
     .price-badge.premium { background: rgba(244,63,94,.12); border-color: rgba(244,63,94,.25); color: #fb7185; }
     .product-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+    .free-assistants {
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, rgba(39,194,170,.075), transparent 55%);
+      border-block: 1px solid rgba(129,140,248,.08);
+    }
+    .free-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .free-card .product-tier {
+      color: #73e3c6; border-color: rgba(115,227,198,.25); background: rgba(52,211,153,.08);
+    }
+    .free-card .buy {
+      color: #baf8e7; background: rgba(52,211,153,.1); border-color: rgba(115,227,198,.18);
+    }
+    .free-card .buy:hover { color: #081411; background: #73e3c6; }
     .product {
       min-height: 414px; padding: 13px; border: 1px solid var(--line); border-radius: 20px;
       background: var(--panel); backdrop-filter: blur(10px); text-align: center;
@@ -253,6 +266,7 @@
       .hero-actions { justify-content: center; }
       .ai-card { margin: 10px auto 0; }
       .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .free-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .assistant-wrap { grid-template-columns: 1fr; }
       .assistant-info { border-right: 0; border-bottom: 1px solid var(--line); }
     }
@@ -281,6 +295,7 @@
       .brand-copy small { font-size: .48rem; }
       h1 { font-size: 2.25rem; }
       .product-grid { grid-template-columns: 1fr; }
+      .free-grid { grid-template-columns: 1fr; }
       .phone { font-size: 1.55rem; }
       .contact-actions { flex-direction: column; }
     }
@@ -301,6 +316,7 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#products49">₹49 Assistants</a></li>
         <li><a href="#products99">₹99 Pro</a></li>
+        <li><a href="#free-assistants">Free AI</a></li>
         <li><a href="#assistant">AI Assistant</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a class="nav-cta" href="https://wa.me/919122764743" target="_blank">Chat Now</a></li>
@@ -432,6 +448,50 @@
               <ul class="product-features"><li>Voice conversations</li><li>Daily planning &amp; organization</li><li>Lifestyle questions &amp; answers</li></ul>
             </div>
             <a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Myra%20AI%20chahiye!" target="_blank" rel="noopener">Choose Myra · ₹99</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="free-assistants" id="free-assistants">
+      <div class="container">
+        <div class="section-head">
+          <span class="price-badge">Free AI Assistants</span>
+          <h2>Meet your <span class="gradient">free companions</span></h2>
+          <p>Voice chat, helpful answers aur creative support ke liye free assistant options.</p>
+        </div>
+        <div class="free-grid">
+          <article class="product free-card" style="--card-accent:#55d9ff;--card-tint:rgba(85,217,255,.2)">
+            <div class="assistant-art"><img src="assets/assistants/sonic.svg" alt="Sonic AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Sonic AI</h3><span class="product-tier">FREE</span></div>
+              <p>Fast, voice-first help for quick everyday tasks.</p>
+              <ul class="product-features"><li>Voice conversations</li><li>Quick questions &amp; answers</li><li>Everyday task support</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi%2C%20mujhe%20Sonic%20AI%20free%20assistant%20chahiye." target="_blank" rel="noopener">Get Sonic · Free</a>
+          </article>
+          <article class="product free-card" style="--card-accent:#ffd27a;--card-tint:rgba(255,210,122,.2)">
+            <div class="assistant-art"><img src="assets/assistants/smile.svg" alt="Smile AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Smile AI</h3><span class="product-tier">FREE</span></div>
+              <p>A friendly chat companion for daily help and ideas.</p>
+              <ul class="product-features"><li>Friendly conversations</li><li>Everyday questions</li><li>Message &amp; writing help</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi%2C%20mujhe%20Smile%20AI%20free%20assistant%20chahiye." target="_blank" rel="noopener">Get Smile · Free</a>
+          </article>
+          <article class="product free-card" style="--card-accent:#aaa6ff;--card-tint:rgba(170,166,255,.2)">
+            <div class="assistant-art"><img src="assets/assistants/nearual.svg" alt="Nearual AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Nearual AI</h3><span class="product-tier">FREE</span></div>
+              <p>Explore topics, understand information and develop ideas.</p>
+              <ul class="product-features"><li>Explain topics simply</li><li>Brainstorm ideas</li><li>Summarize text</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi%2C%20mujhe%20Nearual%20AI%20free%20assistant%20chahiye." target="_blank" rel="noopener">Get Nearual · Free</a>
+          </article>
+          <article class="product free-card" style="--card-accent:#db9cff;--card-tint:rgba(219,156,255,.2)">
+            <div class="assistant-art"><img src="assets/assistants/lyra.svg" alt="Lyra AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Lyra AI</h3><span class="product-tier">FREE</span></div>
+              <p>Creative and study support for your everyday workflow.</p>
+              <ul class="product-features"><li>Voice conversations</li><li>Writing &amp; idea support</li><li>Study and task planning</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi%2C%20mujhe%20Lyra%20AI%20free%20assistant%20chahiye." target="_blank" rel="noopener">Get Lyra · Free</a>
           </article>
         </div>
       </div>
