@@ -263,7 +263,7 @@
       outline: 2px solid #c4b5fd; outline-offset: 3px;
     }
     .float-telegram {
-      position: fixed; right: 20px; bottom: 86px; z-index: 90;
+      position: fixed; right: 20px; bottom: 66px; z-index: 90;
       width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
       background: #229ED9; color: #fff; box-shadow: 0 12px 30px rgba(34,158,217,.28);
       transition: transform .2s, box-shadow .2s;
@@ -271,7 +271,7 @@
     .float-telegram:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(34,158,217,.38); }
     .float-telegram svg { width: 28px; height: 28px; fill: currentColor; }
     .float-whatsapp-group {
-      position: fixed; right: 20px; bottom: 152px; z-index: 90;
+      position: fixed; right: 20px; bottom: 132px; z-index: 90;
       width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
       background: #25d366; color: #fff; box-shadow: 0 12px 30px rgba(37,211,102,.28);
       transition: transform .2s, box-shadow .2s;
@@ -279,7 +279,7 @@
     .float-whatsapp-group:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(37,211,102,.38); }
     .float-whatsapp-group svg { width: 29px; height: 29px; fill: currentColor; }
     .float-whatsapp-channel {
-      position: fixed; right: 20px; bottom: 218px; z-index: 90;
+      position: fixed; right: 20px; bottom: 198px; z-index: 90;
       width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
       background: #128C7E; color: #fff; box-shadow: 0 12px 30px rgba(18,140,126,.28);
       transition: transform .2s, box-shadow .2s;
@@ -326,9 +326,9 @@
       .free-grid { grid-template-columns: 1fr; }
       .contact-actions { flex-direction: column; }
       .float-telegram, .float-whatsapp-group, .float-whatsapp-channel { right: 14px; }
-      .float-telegram { bottom: 80px; }
-      .float-whatsapp-group { bottom: 146px; }
-      .float-whatsapp-channel { bottom: 212px; }
+      .float-telegram { bottom: 60px; }
+      .float-whatsapp-group { bottom: 126px; }
+      .float-whatsapp-channel { bottom: 192px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
