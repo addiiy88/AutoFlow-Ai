@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AutoFlow AI - Smart AI Voice Assistants</title>
   <meta name="description" content="AutoFlow AI voice assistants aur premium AI solutions ke liye.">
+  <meta name="theme-color" content="#090b12">
+  <link rel="icon" type="image/svg+xml" href="assets/autoflow-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -42,12 +44,10 @@
       backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
     }
     .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 800; }
-    .brand-mark {
-      width: 38px; height: 38px; display: grid; place-items: center;
-      border-radius: 12px; background: linear-gradient(135deg, var(--blue), var(--pink));
-      box-shadow: 0 8px 25px rgba(99,102,241,.28);
-    }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 1.15rem; font-weight: 800; }
+    .brand-mark { width: 44px; height: 44px; flex: 0 0 auto; filter: drop-shadow(0 7px 16px rgba(128,92,246,.28)); }
+    .brand-copy { display: flex; flex-direction: column; gap: 2px; line-height: 1.1; }
+    .brand-copy small { color: #8991aa; font-size: .54rem; font-weight: 600; letter-spacing: .17em; }
     .brand b {
       background: linear-gradient(135deg, #818cf8, #c084fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -131,33 +131,60 @@
       background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.25); color: var(--green); font-weight: 700; font-size: .82rem;
     }
     .price-badge.premium { background: rgba(244,63,94,.12); border-color: rgba(244,63,94,.25); color: #fb7185; }
-    .product-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .product-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
     .product {
-      min-height: 290px; padding: 22px 16px; border: 1px solid var(--line); border-radius: 18px;
+      min-height: 414px; padding: 13px; border: 1px solid var(--line); border-radius: 20px;
       background: var(--panel); backdrop-filter: blur(10px); text-align: center;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      display: flex; flex-direction: column; align-items: stretch; justify-content: space-between;
       transition: transform .25s, border-color .25s, box-shadow .25s;
       position: relative;
       overflow: hidden;
     }
     .product::before {
-      content: ""; position: absolute; width: 120px; height: 120px; top: -65px; left: calc(50% - 60px);
-      border-radius: 50%; background: var(--blue); filter: blur(50px); opacity: 0; transition: .25s;
+      content: ""; position: absolute; width: 150px; height: 150px; top: -95px; left: calc(50% - 75px);
+      border-radius: 50%; background: var(--card-accent, var(--blue)); filter: blur(50px); opacity: 0; transition: .25s;
     }
-    .product:hover { transform: translateY(-7px); border-color: var(--line-strong); box-shadow: 0 18px 38px rgba(79,70,229,.16); }
-    .product:hover::before { opacity: .16; }
-    .product-icon {
-      width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%;
-      border: 1px solid var(--line); background: rgba(255,255,255,.025); font-size: 2rem;
+    .product:hover { transform: translateY(-7px); border-color: var(--card-accent, var(--line-strong)); box-shadow: 0 20px 42px rgba(0,0,0,.25); }
+    .product:hover::before { opacity: .24; }
+    .assistant-art {
+      height: 126px; display: grid; place-items: center; position: relative; overflow: hidden;
+      border-radius: 14px; border: 1px solid rgba(255,255,255,.075);
+      background:
+        radial-gradient(ellipse at 50% 0%, var(--card-tint, rgba(99,102,241,.25)), transparent 75%),
+        linear-gradient(145deg, #202337, #131621);
     }
-    .product h3 { margin: 12px 0 6px; font-size: 1.08rem; }
-    .product p { color: var(--muted); font-size: .82rem; line-height: 1.55; }
+    .assistant-art::after {
+      content: ""; position: absolute; inset: 0; opacity: .18; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+      background-size: 22px 22px; mask-image: radial-gradient(ellipse at center, #000, transparent 75%);
+    }
+    .assistant-art img {
+      width: 106px; height: 106px; position: relative; z-index: 1;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); transition: transform .3s ease;
+    }
+    .product:hover .assistant-art img { transform: translateY(-3px) scale(1.06); }
+    .product-body { padding: 16px 4px 0; text-align: left; }
+    .product-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .product h3 { margin: 0; font-size: 1.02rem; letter-spacing: -.02em; }
+    .product-tier {
+      border: 1px solid rgba(255,255,255,.11); border-radius: 999px; padding: 3px 8px;
+      color: #c7c8d6; font-size: .64rem; font-weight: 700; white-space: nowrap;
+    }
+    .product p { min-height: 40px; margin: 9px 0 12px; color: var(--muted); font-size: .76rem; line-height: 1.55; text-align: left; }
+    .product-features { list-style: none; display: grid; gap: 6px; text-align: left; }
+    .product-features li { display: flex; align-items: center; gap: 7px; color: #d4d6e0; font-size: .69rem; line-height: 1.4; }
+    .product-features li::before {
+      content: ""; width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%;
+      background: var(--card-accent, #a5a9ff); box-shadow: 0 0 9px var(--card-accent, #a5a9ff);
+    }
     .buy {
-      width: 100%; margin-top: 18px; padding: 10px 8px; border-radius: 9px;
-      background: rgba(255,255,255,.08); font-size: .82rem; font-weight: 700; transition: .2s;
+      width: 100%; margin-top: 14px; padding: 10px 9px; border-radius: 10px;
+      background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.07);
+      font-size: .76rem; font-weight: 700; transition: .2s;
     }
-    .buy:hover { background: var(--blue); }
-    .pro .buy { background: var(--blue); }
+    .buy:hover { background: var(--card-accent, var(--blue)); border-color: transparent; color: #fff; }
+    .pro .product-tier { color: #f2c4ff; border-color: rgba(216,151,255,.25); background: rgba(168,85,247,.1); }
+    .pro .buy { background: linear-gradient(135deg, rgba(99,102,241,.78), rgba(139,92,246,.74)); }
 
     .features { background: linear-gradient(180deg, transparent, rgba(15,23,42,.45), transparent); }
     .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -205,7 +232,14 @@
     }
     .phone { margin: 14px 0; color: var(--green); font-size: 2rem; font-weight: 800; }
     .contact-actions { display: flex; justify-content: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
-    footer { border-top: 1px solid var(--line); padding: 34px 0; text-align: center; color: #777f93; font-size: .86rem; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0; color: #8991a7; font-size: .78rem; }
+    .footer-content { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-content .brand { color: var(--text); }
+    .footer-content > a:last-child { color: #c6bddf; }
+    .footer-content > a:last-child:hover { color: #fff; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid #c4b5fd; outline-offset: 3px;
+    }
     .float-wa {
       position: fixed; right: 20px; bottom: 20px; z-index: 90;
       width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
@@ -218,7 +252,7 @@
       .hero-copy { margin-inline: auto; }
       .hero-actions { justify-content: center; }
       .ai-card { margin: 10px auto 0; }
-      .product-grid { grid-template-columns: repeat(3, 1fr); }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .assistant-wrap { grid-template-columns: 1fr; }
       .assistant-info { border-right: 0; border-bottom: 1px solid var(--line); }
     }
@@ -236,17 +270,22 @@
       .hero-actions { flex-direction: column; }
       .ai-card { min-height: 260px; }
       section { padding: 70px 0; }
-      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .feature-grid { grid-template-columns: 1fr; }
       .assistant-info, .chat { padding: 22px; }
+      .footer-content { flex-direction: column; text-align: center; }
     }
     @media (max-width: 430px) {
       .brand { font-size: 1.05rem; }
-      .brand-mark { width: 34px; height: 34px; }
+      .brand-mark { width: 39px; height: 39px; }
+      .brand-copy small { font-size: .48rem; }
       h1 { font-size: 2.25rem; }
       .product-grid { grid-template-columns: 1fr; }
       .phone { font-size: 1.55rem; }
       .contact-actions { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
@@ -254,13 +293,14 @@
   <header>
     <nav class="container nav">
       <a class="brand" href="#home" aria-label="AutoFlow AI Home">
-        <span class="brand-mark">⚡</span>
-        <span>AutoFlow <b>AI</b></span>
+        <img class="brand-mark" src="assets/autoflow-mark.svg" alt="">
+        <span class="brand-copy"><span>AutoFlow <b>AI</b></span><small>VOICE • AUTOMATION</small></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">Home</a></li>
         <li><a href="#products49">₹49 Assistants</a></li>
+        <li><a href="#products99">₹99 Pro</a></li>
         <li><a href="#assistant">AI Assistant</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a class="nav-cta" href="https://wa.me/919122764743" target="_blank">Chat Now</a></li>
@@ -272,7 +312,7 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div>
-          <div class="badge"><span>✨</span> Smart AI Assistants for Everyday Work</div>
+          <div class="badge"><span>✨</span> Meet your AutoFlow AI companions</div>
           <h1>Apna Personal <span class="gradient">AI Voice Assistant</span></h1>
           <p class="hero-copy">Zoya, Aven, Friday, Ultron aur Omega jaise powerful AI assistants ab aapke phone aur laptop par. Baat karein, kaam aasan karein aur smart banein.</p>
           <div class="hero-actions">
@@ -301,11 +341,46 @@
           <p>Chote budget me powerful daily AI assistants.</p>
         </div>
         <div class="product-grid">
-          <article class="product"><div class="product-icon">👩‍💻</div><h3>Zoya</h3><p>Daily tasks aur scheduling ke liye smart assistant.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Zoya%20AI%20chahiye!" target="_blank">Kharidein ₹49</a></article>
-          <article class="product"><div class="product-icon">⚡</div><h3>Aven</h3><p>Lightning-fast response aur automation.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Aven%20AI%20chahiye!" target="_blank">Kharidein ₹49</a></article>
-          <article class="product"><div class="product-icon">🛡️</div><h3>Friday</h3><p>Har sawal ka turant jawab dene wala companion.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Friday%20AI%20chahiye!" target="_blank">Kharidein ₹49</a></article>
-          <article class="product"><div class="product-icon">🦾</div><h3>Ultron</h3><p>Advanced logic aur high performance.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Ultron%20AI%20chahiye!" target="_blank">Kharidein ₹49</a></article>
-          <article class="product"><div class="product-icon">🌌</div><h3>Omega</h3><p>Multi-tasking aur endless creativity.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Omega%20AI%20chahiye!" target="_blank">Kharidein ₹49</a></article>
+          <article class="product" style="--card-accent:#a78bfa;--card-tint:rgba(167,139,250,.25)">
+            <div class="assistant-art"><img src="assets/assistants/zoya.svg" alt="Zoya AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Zoya</h3><span class="product-tier">DAILY LIFE</span></div>
+              <p>Aapki daily planning aur schedule ko simple banane wali assistant.</p>
+              <ul class="product-features"><li>Daily task planning</li><li>Schedule support</li><li>Hindi & Hinglish chat</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Zoya%20AI%20chahiye!" target="_blank" rel="noopener">Choose Zoya · ₹49</a>
+          </article>
+          <article class="product" style="--card-accent:#55d9ff;--card-tint:rgba(85,217,255,.2)">
+            <div class="assistant-art"><img src="assets/assistants/aven.svg" alt="Aven AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Aven</h3><span class="product-tier">QUICK TASKS</span></div>
+              <p>Fast responses aur chhote kaam jaldi handle karne ke liye.</p>
+              <ul class="product-features"><li>Quick answers</li><li>Task assistance</li><li>Productivity focused</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Aven%20AI%20chahiye!" target="_blank" rel="noopener">Choose Aven · ₹49</a>
+          </article>
+          <article class="product" style="--card-accent:#65e0c1;--card-tint:rgba(101,224,193,.2)">
+            <div class="assistant-art"><img src="assets/assistants/friday.svg" alt="Friday AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Friday</h3><span class="product-tier">EVERYDAY</span></div>
+              <p>Friendly virtual companion jo sawalon me aapki help kare.</p>
+              <ul class="product-features"><li>Everyday Q&amp;A</li><li>Friendly conversations</li><li>Hindi & Hinglish chat</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Friday%20AI%20chahiye!" target="_blank" rel="noopener">Choose Friday · ₹49</a>
+          </article>
+          <article class="product" style="--card-accent:#ff9c85;--card-tint:rgba(255,156,133,.2)">
+            <div class="assistant-art"><img src="assets/assistants/ultron.svg" alt="Ultron AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Ultron</h3><span class="product-tier">LOGIC</span></div>
+              <p>Structured thinking aur tech-focused help ke liye assistant.</p>
+              <ul class="product-features"><li>Logic-led answers</li><li>Structured assistance</li><li>Tech-minded support</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Ultron%20AI%20chahiye!" target="_blank" rel="noopener">Choose Ultron · ₹49</a>
+          </article>
+          <article class="product" style="--card-accent:#8dbbff;--card-tint:rgba(141,187,255,.2)">
+            <div class="assistant-art"><img src="assets/assistants/omega.svg" alt="Omega AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Omega</h3><span class="product-tier">CREATIVE</span></div>
+              <p>Ideas explore karne aur multiple tasks me saath dene ke liye.</p>
+              <ul class="product-features"><li>Creative brainstorming</li><li>Multi-task assistance</li><li>Flexible conversations</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Omega%20AI%20chahiye!" target="_blank" rel="noopener">Choose Omega · ₹49</a>
+          </article>
         </div>
       </div>
     </section>
@@ -318,11 +393,46 @@
           <p>Natural voice clarity aur premium features ke sath nayi lineup.</p>
         </div>
         <div class="product-grid">
-          <article class="product pro"><div class="product-icon">🔮</div><h3>Jarvis Pro</h3><p>Supreme intelligence aur fast execution.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Jarvis%20Pro%20chahiye!" target="_blank">Kharidein ₹99</a></article>
-          <article class="product pro"><div class="product-icon">🌸</div><h3>Riya</h3><p>Friendly aur conversational voice assistant.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Riya%20AI%20chahiye!" target="_blank">Kharidein ₹99</a></article>
-          <article class="product pro"><div class="product-icon">🌙</div><h3>Yasmin</h3><p>Melodic voice aur creative writing.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Yasmin%20AI%20chahiye!" target="_blank">Kharidein ₹99</a></article>
-          <article class="product pro"><div class="product-icon">📜</div><h3>Bramha</h3><p>Deep knowledge aur problem solving.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Bramha%20AI%20chahiye!" target="_blank">Kharidein ₹99</a></article>
-          <article class="product pro"><div class="product-icon">💫</div><h3>Myra</h3><p>Modern lifestyle aur productivity partner.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Myra%20AI%20chahiye!" target="_blank">Kharidein ₹99</a></article>
+          <article class="product pro" style="--card-accent:#f6c66e;--card-tint:rgba(246,198,110,.2)">
+            <div class="assistant-art"><img src="assets/assistants/jarvis-pro.svg" alt="Jarvis Pro AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Jarvis Pro</h3><span class="product-tier">PRO</span></div>
+              <p>Focused execution aur advanced assistance ke liye premium option.</p>
+              <ul class="product-features"><li>Advanced task support</li><li>Fast execution</li><li>Pro-level assistance</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Jarvis%20Pro%20chahiye!" target="_blank" rel="noopener">Choose Jarvis · ₹99</a>
+          </article>
+          <article class="product pro" style="--card-accent:#ff9ac4;--card-tint:rgba(255,154,196,.2)">
+            <div class="assistant-art"><img src="assets/assistants/riya.svg" alt="Riya AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Riya</h3><span class="product-tier">CONVERSATION</span></div>
+              <p>Friendly, natural-feel chats aur everyday help ke liye.</p>
+              <ul class="product-features"><li>Warm conversations</li><li>Everyday questions</li><li>Hindi & Hinglish chat</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Riya%20AI%20chahiye!" target="_blank" rel="noopener">Choose Riya · ₹99</a>
+          </article>
+          <article class="product pro" style="--card-accent:#c2a6ff;--card-tint:rgba(194,166,255,.2)">
+            <div class="assistant-art"><img src="assets/assistants/yasmin.svg" alt="Yasmin AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Yasmin</h3><span class="product-tier">CREATIVE</span></div>
+              <p>Expressive conversations aur creative ideas ke liye.</p>
+              <ul class="product-features"><li>Creative writing</li><li>Idea generation</li><li>Expressive chat</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Yasmin%20AI%20chahiye!" target="_blank" rel="noopener">Choose Yasmin · ₹99</a>
+          </article>
+          <article class="product pro" style="--card-accent:#ffc07d;--card-tint:rgba(255,192,125,.2)">
+            <div class="assistant-art"><img src="assets/assistants/bramha.svg" alt="Bramha AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Bramha</h3><span class="product-tier">KNOWLEDGE</span></div>
+              <p>Knowledge support aur complex sawalon ko explore karne ke liye.</p>
+              <ul class="product-features"><li>Knowledge exploration</li><li>Complex questions</li><li>Structured responses</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Bramha%20AI%20chahiye!" target="_blank" rel="noopener">Choose Bramha · ₹99</a>
+          </article>
+          <article class="product pro" style="--card-accent:#73e1da;--card-tint:rgba(115,225,218,.2)">
+            <div class="assistant-art"><img src="assets/assistants/myra.svg" alt="Myra AI assistant illustration" loading="lazy"></div>
+            <div class="product-body"><div class="product-heading"><h3>Myra</h3><span class="product-tier">LIFESTYLE</span></div>
+              <p>Daily routines, lifestyle questions aur productivity me support.</p>
+              <ul class="product-features"><li>Lifestyle assistance</li><li>Daily organization</li><li>Quick support</li></ul>
+            </div>
+            <a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Myra%20AI%20chahiye!" target="_blank" rel="noopener">Choose Myra · ₹99</a>
+          </article>
         </div>
       </div>
     </section>
@@ -380,7 +490,16 @@
     </section>
   </main>
 
-  <footer><div class="container">© 2026 AutoFlow AI. All Rights Reserved.</div></footer>
+  <footer>
+    <div class="container footer-content">
+      <a class="brand" href="#home" aria-label="AutoFlow AI Home">
+        <img class="brand-mark" src="assets/autoflow-mark.svg" alt="">
+        <span class="brand-copy"><span>AutoFlow <b>AI</b></span><small>VOICE • AUTOMATION</small></span>
+      </a>
+      <span>© 2026 AutoFlow AI. All Rights Reserved.</span>
+      <a href="#contact">Need help? Contact us ↗</a>
+    </div>
+  </footer>
   <a class="float-wa" href="https://wa.me/919122764743" target="_blank" aria-label="WhatsApp">◉</a>
 
   <script>
