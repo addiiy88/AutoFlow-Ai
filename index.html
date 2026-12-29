@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoFlow AI - Smart AI Voice Assistants</title>
+  <meta name="description" content="AutoFlow AI voice assistants aur premium AI solutions ke liye.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090b12;
+      --panel: rgba(22, 27, 45, .78);
+      --text: #f7f8fc;
+      --muted: #a7aec0;
+      --line: rgba(255,255,255,.09);
+      --line-strong: rgba(129,140,248,.32);
+      --purple: #8b5cf6;
+      --blue: #6366f1;
+      --pink: #ec4899;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 8px; }
+
+    header {
+      position: fixed; inset: 0 0 auto; z-index: 100;
+      height: 76px; background: rgba(9,11,18,.82);
+      backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
+    }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 800; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 12px; background: linear-gradient(135deg, var(--blue), var(--pink));
+      box-shadow: 0 8px 25px rgba(99,102,241,.28);
+    }
+    .brand b {
+      background: linear-gradient(135deg, #818cf8, #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a { color: #c7cbd7; font-size: .92rem; transition: .2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      padding: 9px 16px; border-radius: 999px; color: #fff !important;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow: 0 8px 22px rgba(99,102,241,.25);
+    }
+    .menu-toggle { display: none; border: 0; background: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+    .hero {
+      min-height: 760px; padding: 145px 0 90px;
+      background:
+        radial-gradient(circle at 78% 42%, rgba(99,102,241,.19), transparent 27%),
+        radial-gradient(circle at 58% 100%, rgba(236,72,153,.08), transparent 28%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 76px 0 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.8), transparent 78%);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 55px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 13px; border: 1px solid rgba(129,140,248,.28);
+      border-radius: 999px; color: #a9afff; background: rgba(99,102,241,.1);
+      font-size: .84rem; font-weight: 600;
+    }
+    h1 { margin: 22px 0 18px; max-width: 720px; font-size: clamp(3rem, 6vw, 5.2rem); line-height: 1.02; letter-spacing: -.05em; }
+    .gradient {
+      background: linear-gradient(135deg, #818cf8, #c084fc 55%, #f472b6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-copy { max-width: 620px; color: var(--muted); font-size: 1.05rem; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 28px; }
+    .btn {
+      min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 12px; padding: 0 20px; font-size: .92rem; font-weight: 700;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--pink)); box-shadow: 0 12px 28px rgba(219,39,119,.22); }
+    .btn-outline { border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+
+    .ai-card {
+      max-width: 430px; margin-left: auto; position: relative;
+      border: 1px solid var(--line); border-radius: 24px;
+      background: linear-gradient(145deg, rgba(31,38,64,.94), rgba(18,21,34,.9));
+      box-shadow: 0 30px 80px rgba(0,0,0,.38), 0 0 80px rgba(99,102,241,.08); padding: 24px;
+      overflow: hidden;
+    }
+    .ai-card::before {
+      content: ""; position: absolute; width: 200px; height: 200px; right: -38px; top: -48px;
+      border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--pink));
+      filter: blur(55px); opacity: .24; pointer-events: none;
+    }
+    .assistant-head { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .assistant-avatar {
+      width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+      background: linear-gradient(135deg, #f43f5e, #8b5cf6); font-size: 1.25rem;
+    }
+    .online { color: var(--green); font-size: .78rem; }
+    .chat-lines { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; }
+    .bubble { max-width: 88%; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.055); font-size: .86rem; }
+    .bubble:last-child { align-self: flex-end; border-right: 3px solid var(--pink); text-align: right; }
+
+    section { padding: 92px 0; }
+    .section-head { max-width: 720px; margin: 0 auto 42px; text-align: center; }
+    .section-head h2 { margin: 10px 0 12px; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.12; letter-spacing: -.04em; }
+    .section-head p { color: var(--muted); }
+    .price-badge {
+      display: inline-flex; padding: 5px 12px; border-radius: 999px;
+      background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.25); color: var(--green); font-weight: 700; font-size: .82rem;
+    }
+    .price-badge.premium { background: rgba(244,63,94,.12); border-color: rgba(244,63,94,.25); color: #fb7185; }
+    .product-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .product {
+      min-height: 290px; padding: 22px 16px; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--panel); backdrop-filter: blur(10px); text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .product::before {
+      content: ""; position: absolute; width: 120px; height: 120px; top: -65px; left: calc(50% - 60px);
+      border-radius: 50%; background: var(--blue); filter: blur(50px); opacity: 0; transition: .25s;
+    }
+    .product:hover { transform: translateY(-7px); border-color: var(--line-strong); box-shadow: 0 18px 38px rgba(79,70,229,.16); }
+    .product:hover::before { opacity: .16; }
+    .product-icon {
+      width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%;
+      border: 1px solid var(--line); background: rgba(255,255,255,.025); font-size: 2rem;
+    }
+    .product h3 { margin: 12px 0 6px; font-size: 1.08rem; }
+    .product p { color: var(--muted); font-size: .82rem; line-height: 1.55; }
+    .buy {
+      width: 100%; margin-top: 18px; padding: 10px 8px; border-radius: 9px;
+      background: rgba(255,255,255,.08); font-size: .82rem; font-weight: 700; transition: .2s;
+    }
+    .buy:hover { background: var(--blue); }
+    .pro .buy { background: var(--blue); }
+
+    .features { background: linear-gradient(180deg, transparent, rgba(15,23,42,.45), transparent); }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature { padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+    .feature-icon { font-size: 1.8rem; margin-bottom: 16px; }
+    .feature h3 { margin-bottom: 8px; }
+    .feature p { color: var(--muted); font-size: .92rem; }
+
+    #assistant { padding-top: 70px; }
+    .assistant-wrap {
+      display: grid; grid-template-columns: .72fr 1.28fr; overflow: hidden;
+      border: 1px solid var(--line-strong); border-radius: 22px;
+      background: linear-gradient(145deg, rgba(25,29,48,.96), rgba(15,18,29,.96));
+      box-shadow: 0 24px 70px rgba(0,0,0,.22);
+    }
+    .assistant-info { padding: 34px; border-right: 1px solid var(--line); }
+    .assistant-info h3 { margin: 10px 0; font-size: 1.8rem; }
+    .assistant-info p { color: var(--muted); }
+    .chat { min-height: 390px; padding: 20px; display: flex; flex-direction: column; }
+    .chat-messages { flex: 1; max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+    .message { max-width: 78%; padding: 10px 12px; border-radius: 10px; font-size: .86rem; }
+    .message.bot { background: rgba(255,255,255,.055); border: 1px solid var(--line); }
+    .message.user { align-self: flex-end; background: var(--blue); }
+    .chat-form { display: flex; gap: 8px; margin-top: 14px; }
+    .chat-form input {
+      flex: 1; height: 48px; border: 1px solid var(--line); border-radius: 10px;
+      background: #0d1019; color: #fff; padding: 0 13px; outline: none;
+    }
+    .chat-form button {
+      width: 48px; border: 0; border-radius: 10px; background: var(--purple); color: #fff; cursor: pointer;
+    }
+
+    .cta {
+      margin: 20px auto 90px; padding: 48px 30px; text-align: center;
+      border: 1px solid var(--line); border-radius: 28px;
+      background: linear-gradient(135deg, rgba(49,46,129,.86), rgba(112,26,117,.82));
+    }
+    .cta h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 12px; }
+    .cta p { max-width: 650px; margin: 0 auto 24px; color: #e5e7eb; }
+    .whatsapp { background: #25d366; box-shadow: 0 12px 28px rgba(37,211,102,.24); }
+
+    .contact-card {
+      max-width: 620px; margin: 0 auto; padding: 38px; text-align: center;
+      border: 1px solid var(--line); border-radius: 20px; background: var(--panel);
+    }
+    .phone { margin: 14px 0; color: var(--green); font-size: 2rem; font-weight: 800; }
+    .contact-actions { display: flex; justify-content: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+    footer { border-top: 1px solid var(--line); padding: 34px 0; text-align: center; color: #777f93; font-size: .86rem; }
+    .float-wa {
+      position: fixed; right: 20px; bottom: 20px; z-index: 90;
+      width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+      background: #25d366; font-size: 1.4rem; box-shadow: 0 12px 30px rgba(37,211,102,.28);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero { text-align: center; }
+      .hero-copy { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .ai-card { margin: 10px auto 0; }
+      .product-grid { grid-template-columns: repeat(3, 1fr); }
+      .assistant-wrap { grid-template-columns: 1fr; }
+      .assistant-info { border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 28px, 1180px); }
+      header, .nav { height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; left: 0; right: 0; top: 68px;
+        flex-direction: column; padding: 20px; background: #090b12; border-bottom: 1px solid var(--line);
+      }
+      .nav-links.active { display: flex; }
+      .hero { min-height: auto; padding: 120px 0 70px; }
+      h1 { font-size: 2.65rem; }
+      .hero-actions { flex-direction: column; }
+      .ai-card { min-height: 260px; }
+      section { padding: 70px 0; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-grid { grid-template-columns: 1fr; }
+      .assistant-info, .chat { padding: 22px; }
+    }
+    @media (max-width: 430px) {
+      .brand { font-size: 1.05rem; }
+      .brand-mark { width: 34px; height: 34px; }
+      h1 { font-size: 2.25rem; }
+      .product-grid { grid-template-columns: 1fr; }
+      .phone { font-size: 1.55rem; }
+      .contact-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container nav">
+      <a class="brand" href="#home" aria-label="AutoFlow AI Home">
+        <span class="brand-mark">⚡</span>
+        <span>AutoFlow <b>AI</b></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products49">₹49 Assistants</a></li>
+        <li><a href="#assistant">AI Assistant</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-cta" href="https://wa.me/919122764743" target="_blank">Chat Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge"><span>✨</span> Smart AI Assistants for Everyday Work</div>
+          <h1>Apna Personal <span class="gradient">AI Voice Assistant</span></h1>
+          <p class="hero-copy">Zoya, Aven, Friday, Ultron aur Omega jaise powerful AI assistants ab aapke phone aur laptop par. Baat karein, kaam aasan karein aur smart banein.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products49">Explore Assistants <span>↗</span></a>
+            <a class="btn btn-outline" href="#assistant">Ask AI Assistant</a>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="assistant-head">
+            <div class="assistant-avatar">🤖</div>
+            <div><strong>Zoya AI</strong><div class="online">● Online & Listening</div></div>
+          </div>
+          <div class="chat-lines">
+            <div class="bubble">“Hello! Main Zoya hoon. Aaj aapki kya madad kar sakti hoon?”</div>
+            <div class="bubble">“Play my favorite playlist and set a reminder for 5 PM.”</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products49">
+      <div class="container">
+        <div class="section-head">
+          <span class="price-badge">Starting at ₹49 Only</span>
+          <h2>Pocket-Friendly <span class="gradient">Voice Assistants</span></h2>
+          <p>Chote budget me powerful daily AI assistants.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product"><div class="product-icon">👩‍💻</div><h3>Zoya</h3><p>Daily tasks aur scheduling ke liye smart assistant.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Zoya%20AI%20chahiye!" target="_blank">Kharidein ₹49</a></article>
+          <article class="product"><div class="product-icon">⚡</div><h3>Aven</h3><p>Lightning-fast response aur automation.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Aven%20AI%20chahiye!" target="_blank">Kharidein ₹49</a></article>
+          <article class="product"><div class="product-icon">🛡️</div><h3>Friday</h3><p>Har sawal ka turant jawab dene wala companion.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Friday%20AI%20chahiye!" target="_blank">Kharidein ₹49</a></article>
+          <article class="product"><div class="product-icon">🦾</div><h3>Ultron</h3><p>Advanced logic aur high performance.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Ultron%20AI%20chahiye!" target="_blank">Kharidein ₹49</a></article>
+          <article class="product"><div class="product-icon">🌌</div><h3>Omega</h3><p>Multi-tasking aur endless creativity.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹49%20wali%20Omega%20AI%20chahiye!" target="_blank">Kharidein ₹49</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="products99">
+      <div class="container">
+        <div class="section-head">
+          <span class="price-badge premium">New Launch • ₹99 Series</span>
+          <h2>Advanced <span class="gradient">Pro AI Assistants</span></h2>
+          <p>Natural voice clarity aur premium features ke sath nayi lineup.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product pro"><div class="product-icon">🔮</div><h3>Jarvis Pro</h3><p>Supreme intelligence aur fast execution.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Jarvis%20Pro%20chahiye!" target="_blank">Kharidein ₹99</a></article>
+          <article class="product pro"><div class="product-icon">🌸</div><h3>Riya</h3><p>Friendly aur conversational voice assistant.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Riya%20AI%20chahiye!" target="_blank">Kharidein ₹99</a></article>
+          <article class="product pro"><div class="product-icon">🌙</div><h3>Yasmin</h3><p>Melodic voice aur creative writing.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Yasmin%20AI%20chahiye!" target="_blank">Kharidein ₹99</a></article>
+          <article class="product pro"><div class="product-icon">📜</div><h3>Bramha</h3><p>Deep knowledge aur problem solving.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Bramha%20AI%20chahiye!" target="_blank">Kharidein ₹99</a></article>
+          <article class="product pro"><div class="product-icon">💫</div><h3>Myra</h3><p>Modern lifestyle aur productivity partner.</p><a class="buy" href="https://wa.me/919122764743?text=Hi,%20mujhe%20₹99%20wali%20Myra%20AI%20chahiye!" target="_blank">Kharidein ₹99</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="khaasiyat">
+      <div class="container">
+        <div class="section-head"><span class="badge">Why Choose Us</span><h2>Hamari <span class="gradient">Khaasiyat</span></h2></div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon">⚡</div><h3>Super Fast Setup</h3><p>Sirf 1 minute me activate aur bina mushkil technical process ke.</p></article>
+          <article class="feature"><div class="feature-icon">🗣️</div><h3>Natural Hindi & Hinglish</h3><p>AI assistants Hindi aur Hinglish me bilkul natural baat karte hain.</p></article>
+          <article class="feature"><div class="feature-icon">🛡️</div><h3>Safe & Secure</h3><p>Privacy aur secure usage par full attention.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant">
+      <div class="container assistant-wrap">
+        <div class="assistant-info">
+          <span class="badge">Live Assistant</span>
+          <h3>Kaunsa assistant aapke liye best hai?</h3>
+          <p>Price, features ya setup ke baare me puchiye.</p>
+        </div>
+        <div class="chat">
+          <div class="chat-messages" id="chatMessages">
+            <div class="message bot">Namaste! Main AutoFlow AI Assistant hoon. Aapko kaunsa voice assistant chahiye?</div>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" autocomplete="off" placeholder="Apna sawal likhein..." aria-label="Assistant message">
+            <button type="submit" aria-label="Send">↑</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="container cta">
+      <h2>Apna AI Assistant Abhi Book Karein</h2>
+      <p>Sirf ₹49 aur ₹99 me world-class AI voice assistants ka experience lein.</p>
+      <a class="btn whatsapp" href="https://wa.me/919122764743?text=Hi!%20Mujhe%20AI%20Voice%20Assistant%20kharidna%20hai." target="_blank">💬 WhatsApp Par Baat Karein</a>
+    </div>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head"><span class="badge">Get in Touch</span><h2>Contact <span class="gradient">Humse Judein</span></h2><p>Order ya support ke liye directly call ya WhatsApp karein.</p></div>
+        <div class="contact-card">
+          <div style="font-size:2.2rem">📞</div>
+          <h3>Customer Helpline / WhatsApp</h3>
+          <div class="phone">+91 91227 64743</div>
+          <p style="color:var(--muted)">Activation aur help ke liye available.</p>
+          <div class="contact-actions">
+            <a class="btn btn-outline" href="tel:+919122764743">📞 Call Now</a>
+            <a class="btn whatsapp" href="https://wa.me/919122764743?text=Hi!%20Help%20chahiye." target="_blank">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© 2026 AutoFlow AI. All Rights Reserved.</div></footer>
+  <a class="float-wa" href="https://wa.me/919122764743" target="_blank" aria-label="WhatsApp">◉</a>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("active"));
+    });
+
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("chatInput");
+    const messages = document.getElementById("chatMessages");
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const query = input.value.trim();
+      if (!query) return;
+      const user = document.createElement("div");
+      user.className = "message user";
+      user.textContent = query;
+      messages.appendChild(user);
+      input.value = "";
+      messages.scrollTop = messages.scrollHeight;
+      setTimeout(() => {
+        const lower = query.toLowerCase();
+        let answer = "Aapke liye best assistant choose karne ke liye WhatsApp par details dein: +91 91227 64743";
+        if (lower.includes("49")) answer = "₹49 series me Zoya, Aven, Friday, Ultron aur Omega available hain.";
+        else if (lower.includes("99") || lower.includes("pro")) answer = "₹99 Pro series me Jarvis Pro, Riya, Yasmin, Bramha aur Myra available hain.";
+        else if (lower.includes("price") || lower.includes("kitna")) answer = "Assistants ₹49 aur ₹99 plans me available hain.";
+        else if (lower.includes("contact") || lower.includes("whatsapp")) answer = "Direct WhatsApp: +91 91227 64743";
+        const bot = document.createElement("div");
+        bot.className = "message bot";
+        bot.textContent = answer;
+        messages.appendChild(bot);
+        messages.scrollTop = messages.scrollHeight;
+      }, 500);
+    });
+  </script>
+</body>
+</html>
