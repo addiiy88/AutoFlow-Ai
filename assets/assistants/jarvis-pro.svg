@@ -1,8 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <circle cx="64" cy="64" r="49" fill="#F6B94D" fill-opacity=".1"/>
-  <circle cx="64" cy="64" r="41" stroke="#FFD787" stroke-opacity=".34"/>
-  <path d="m64 25 31 18v42l-31 18-31-18V43l31-18Z" fill="#3C3020" stroke="#FFD27A" stroke-width="3"/>
-  <rect x="47" y="47" width="34" height="34" rx="8" fill="#211E21" stroke="#FFF0C6" stroke-width="2"/>
-  <path d="M56 58h16M56 65h16M56 72h9M64 35v12M64 81v12M37 52h10M81 52h10M37 75h10M81 75h10" stroke="#FFE6A8" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="64" cy="64" r="4" fill="#F6B94D"/>
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="114" y2="122" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#061634"/>
+      <stop offset=".55" stop-color="#080B1A"/>
+      <stop offset="1" stop-color="#1B0731"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="18" y1="12" x2="109" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00C8FF"/>
+      <stop offset=".52" stop-color="#665CFF"/>
+      <stop offset="1" stop-color="#FF37D1"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0" cy="0" r="1" gradientTransform="matrix(0 26 -26 0 64 60)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF7AE6"/>
+      <stop offset=".45" stop-color="#E22F9F"/>
+      <stop offset="1" stop-color="#38204F" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="17" fill="url(#bg)"/>
+  <path d="M4 27h120M4 103h120" stroke="url(#neon)" stroke-opacity=".55"/>
+  <rect x="5" y="5" width="118" height="118" rx="15" stroke="url(#neon)" stroke-opacity=".8"/>
+  <text x="12" y="18" fill="#F4F7FF" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing=".6">JARVIS</text>
+  <text x="57" y="18" fill="#41D8FF" font-family="Arial,sans-serif" font-size="9" font-weight="700">PRO</text>
+  <text x="12" y="24" fill="#82DFFF" font-family="Arial,sans-serif" font-size="4.2" letter-spacing=".35">YOUR PERSONAL AI ASSISTANT</text>
+
+  <rect x="12" y="32" width="22" height="65" rx="5" fill="#080E20" stroke="#2455A8" stroke-opacity=".8"/>
+  <path d="M17 43h12M17 48h9M17 57h12M17 62h9M17 71h12M17 76h9M17 85h12M17 90h9" stroke="#73CFFF" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="21" cy="39" r="2.2" fill="#26D9FF"/>
+  <circle cx="21" cy="53" r="2.2" fill="#C354FF"/>
+  <circle cx="21" cy="67" r="2.2" fill="#4FFFE0"/>
+  <circle cx="21" cy="81" r="2.2" fill="#FF4BCA"/>
+
+  <rect x="43" y="30" width="42" height="76" rx="9" fill="#030712" stroke="url(#neon)" stroke-width="1.5"/>
+  <rect x="46" y="35" width="36" height="65" rx="6" fill="#070C1C"/>
+  <text x="64" y="42" fill="#ECF4FF" font-family="Arial,sans-serif" font-size="3.5" text-anchor="middle">JARVIS PRO · v4.2.4</text>
+  <circle cx="64" cy="66" r="21" fill="#FF37D1" fill-opacity=".34" filter="url(#glow)"/>
+  <circle cx="64" cy="66" r="15" fill="url(#core)"/>
+  <circle cx="64" cy="66" r="12" stroke="#FF69DF" stroke-opacity=".8"/>
+  <circle cx="64" cy="66" r="8" stroke="#FFB2EE" stroke-opacity=".75" stroke-dasharray="1 2"/>
+  <path d="M55 66a9 9 0 0 1 16-5M73 66a9 9 0 0 1-16 5" stroke="#FFC3F1" stroke-width="1"/>
+  <rect x="51" y="87" width="26" height="7" rx="3.5" fill="#101B31" stroke="#386BCB" stroke-opacity=".8"/>
+  <circle cx="56" cy="90.5" r="1.2" fill="#32D9FF"/>
+  <text x="65" y="92" fill="#DDEBFF" font-family="Arial,sans-serif" font-size="3.1" text-anchor="middle">TAP TO START</text>
+
+  <rect x="94" y="32" width="22" height="65" rx="5" fill="#080E20" stroke="#8A3BA3" stroke-opacity=".8"/>
+  <path d="M99 43h12M99 48h9M99 57h12M99 62h9M99 71h12M99 76h9M99 85h12M99 90h9" stroke="#D7B4FF" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="m104 36 2 4 4 .5-3 2.5.8 4-3.8-2-3.8 2 .8-4-3-2.5 4-.5 2-4Z" fill="#FFC75C"/>
+  <text x="64" y="114" fill="#71EAFF" font-family="Arial,sans-serif" font-size="5.1" font-weight="700" letter-spacing=".8" text-anchor="middle">AI · VOICE · AUTOMATION</text>
+  <text x="64" y="120" fill="#CDD9F2" font-family="Arial,sans-serif" font-size="3.5" letter-spacing=".7" text-anchor="middle">YOUR SMART AI COMPANION</text>
 </svg>
